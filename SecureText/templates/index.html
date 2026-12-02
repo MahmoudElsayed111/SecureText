@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureText | Advanced Text Encryption</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .st-home {
+            background: #070d19;
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .st-home * {
+            box-sizing: border-box;
+        }
+
+        .st-home a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .st-navbar {
+            width: 100%;
+            background: rgba(10, 20, 38, 0.96);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.13);
+            position: relative;
+            z-index: 10;
+        }
+
+        .st-nav-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 19px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .st-logo {
+            color: #38bdf8;
+            font-size: 25px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .st-logo span {
+            color: white;
+        }
+
+        .st-nav-links {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .st-nav-links a {
+            color: #a7b7cd;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .st-nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .st-nav-btn {
+            padding: 11px 23px;
+            background: #0ea5e9;
+            color: white !important;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .st-nav-btn:hover {
+            background: #0284c7;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+        }
+
+        /* HERO */
+
+        .st-hero {
+            max-width: 1250px;
+            margin: auto;
+            min-height: 620px;
+            padding: 100px 30px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .st-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 16px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(14, 165, 233, 0.08);
+            color: #38bdf8;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            margin-bottom: 28px;
+        }
+
+        .st-hero h1 {
+            font-size: clamp(42px, 5vw, 65px);
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: #f8fafc;
+        }
+
+        .st-hero h1 span {
+            display: block;
+            color: #38bdf8;
+        }
+
+        .st-hero-description {
+            color: #94a3b8;
+            font-size: 15px;
+            line-height: 2;
+            max-width: 550px;
+            margin-bottom: 35px;
+        }
+
+        .st-hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .st-primary-btn,
+        .st-secondary-btn {
+            padding: 15px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .st-primary-btn {
+            background: #0ea5e9;
+            color: white;
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.2);
+        }
+
+        .st-primary-btn:hover {
+            transform: translateY(-4px);
+            background: #0284c7;
+        }
+
+        .st-secondary-btn {
+            color: #38bdf8;
+            border: 1px solid #28516d;
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .st-secondary-btn:hover {
+            background: rgba(14, 165, 233, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .st-welcome {
+            color: #38bdf8;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        /* ENCRYPTION VISUAL */
+
+        .st-visual {
+            position: relative;
+            padding: 30px;
+            background: linear-gradient(145deg, #13243d, #0b1426);
+            border: 1px solid #23415f;
+            border-radius: 22px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+            animation: st-float 4s ease-in-out infinite;
+        }
+
+        @keyframes st-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .st-visual-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .st-visual-title {
+            color: #e2e8f0;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .st-status {
+            color: #22c55e;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .st-code-box {
+            background: #070e1c;
+            border: 1px solid #203650;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .st-code-label {
+            color: #64748b;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .st-code-text {
+            color: #38bdf8;
+            font-family: monospace;
+            font-size: 17px;
+            letter-spacing: 2px;
+            word-break: break-all;
+        }
+
+        .st-arrow {
+            text-align: center;
+            color: #38bdf8;
+            font-size: 27px;
+            margin: 12px 0;
+        }
+
+        .st-security-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-top: 1px solid #263d56;
+            padding-top: 22px;
+            margin-top: 25px;
+        }
+
+        .st-security-item {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .st-security-item strong {
+            display: block;
+            color: #e2e8f0;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        /* FEATURES */
+
+        .st-features {
+            background: #0b1424;
+            padding: 95px 30px;
+            border-top: 1px solid #1b3048;
+            border-bottom: 1px solid #1b3048;
+        }
+
+        .st-section-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .st-section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .st-section-heading small {
+            color: #38bdf8;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .st-section-heading h2 {
+            color: #f8fafc;
+            font-size: 36px;
+            margin: 17px 0;
+        }
+
+        .st-section-heading p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .st-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .st-feature-card {
+            padding: 35px 28px;
+            background: #111f34;
+            border: 1px solid #243b56;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .st-feature-card:hover {
+            transform: translateY(-9px);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.08);
+        }
+
+        .st-feature-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(14, 165, 233, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 13px;
+            font-size: 27px;
+            margin-bottom: 25px;
+        }
+
+        .st-feature-card h3 {
+            color: #e2e8f0;
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .st-feature-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* HOW IT WORKS */
+
+        .st-how {
+            padding: 95px 30px;
+            text-align: center;
+        }
+
+        .st-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .st-step {
+            padding: 30px 20px;
+            border: 1px solid #1e3a56;
+            border-radius: 15px;
+            background: #0d192b;
+        }
+
+        .st-step-number {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #0c3550;
+            color: #38bdf8;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .st-step h3 {
+            color: #e2e8f0;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .st-step p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* CTA */
+
+        .st-cta {
+            max-width: 1150px;
+            margin: 0 auto 90px;
+            padding: 55px 30px;
+            text-align: center;
+            background: linear-gradient(120deg, #102b46, #0d1c32);
+            border: 1px solid #245174;
+            border-radius: 20px;
+        }
+
+        .st-cta h2 {
+            font-size: 30px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .st-cta p {
+            color: #a5b8ce;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        .st-footer {
+            padding: 35px 25px;
+            text-align: center;
+            background: #050a13;
+            border-top: 1px solid #1b3048;
+        }
+
+        .st-footer h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .st-footer p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .st-nav-container {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .st-nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .st-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 75px;
+            }
+
+            .st-hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .st-hero-buttons {
+                justify-content: center;
+            }
+
+            .st-visual {
+                max-width: 550px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .st-feature-grid,
+            .st-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .st-cta {
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .st-nav-container {
+                padding: 18px 15px;
+            }
+
+            .st-nav-links {
+                gap: 13px;
+            }
+
+            .st-nav-links a {
+                font-size: 11px;
+            }
+
+            .st-nav-btn {
+                padding: 9px 15px;
+            }
+
+            .st-hero {
+                padding: 65px 20px;
+            }
+
+            .st-hero h1 {
+                font-size: 40px;
+            }
+
+            .st-visual {
+                padding: 20px;
+            }
+
+            .st-features,
+            .st-how {
+                padding: 70px 20px;
+            }
+
+            .st-section-heading h2 {
+                font-size: 28px;
+            }
+
+            .st-cta h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body class="st-home">
+
+    <!-- NAVBAR -->
+    <header class="st-navbar">
+
+        <nav class="st-nav-container">
+
+            <a href="/" class="st-logo">
+                🔐 Secure<span>Text</span>
+            </a>
+
+            <ul class="st-nav-links">
+
+                <li><a href="/">Home</a></li>
+
+                {% if session.get('user_id') %}
+
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/encrypt">Encrypt</a></li>
+                    <li><a href="/decrypt">Decrypt</a></li>
+                    <li><a href="/history">History</a></li>
+                    <li><a href="/about">About</a></li>
+
+                {% else %}
+
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/register">Register</a></li>
+
+                {% endif %}
+
+            </ul>
+
+            {% if session.get('user_id') %}
+
+                <a href="/logout" class="st-nav-btn">Logout ↗</a>
+
+            {% else %}
+
+                <a href="/login" class="st-nav-btn">Get Started →</a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="st-hero">
+
+            <div>
+
+                <div class="st-badge">
+                    🛡️ ADVANCED TEXT SECURITY PLATFORM
+                </div>
+
+                <h1>
+                    Protect Your
+                    <span>Digital Messages.</span>
+                </h1>
+
+                <p class="st-hero-description">
+                    SecureText is a modern text encryption platform
+                    powered by the Caesar Cipher algorithm.
+                    Encrypt your messages, decrypt protected text,
+                    and manage your encryption history in one place.
+                </p>
+
+                <div class="st-hero-buttons">
+
+                    <a href="/encrypt" class="st-primary-btn">
+                        Start Encrypting →
+                    </a>
+
+                    <a href="/decrypt" class="st-secondary-btn">
+                        Decrypt Message
+                    </a>
+
+                </div>
+
+                {% if session.get('user_id') %}
+
+                    <p class="st-welcome">
+                        ✓ Welcome back, {{ session.get('username') }}!
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ENCRYPTION VISUAL -->
+
+            <div class="st-visual">
+
+                <div class="st-visual-top">
+
+                    <div class="st-visual-title">
+                        🔐 Encryption Preview
+                    </div>
+
+                    <div class="st-status">
+                        ● SYSTEM ACTIVE
+                    </div>
+
+                </div>
+
+                <div class="st-code-box">
+
+                    <div class="st-code-label">
+                        ORIGINAL MESSAGE
+                    </div>
+
+                    <div class="st-code-text">
+                        HELLO WORLD
+                    </div>
+
+                </div>
+
+                <div class="st-arrow">
+                    ↓
+                </div>
+
+                <div class="st-code-box">
+
+                    <div class="st-code-label">
+                        ENCRYPTED MESSAGE · KEY 3
+                    </div>
+
+                    <div class="st-code-text">
+                        KHOOR ZRUOG
+                    </div>
+
+                </div>
+
+                <div class="st-security-footer">
+
+                    <div class="st-security-item">
+                        Algorithm
+                        <strong>Caesar Cipher</strong>
+                    </div>
+
+                    <div class="st-security-item">
+                        Key Range
+                        <strong>1 – 25</strong>
+                    </div>
+
+                    <div class="st-security-item">
+                        Platform
+                        <strong>SecureText</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="st-features">
+
+            <div class="st-section-container">
+
+                <div class="st-section-heading">
+
+                    <small>OUR CAPABILITIES</small>
+
+                    <h2>Everything You Need</h2>
+
+                    <p>
+                        Powerful tools to manage your text encryption operations.
+                    </p>
+
+                </div>
+
+
+                <div class="st-feature-grid">
+
+                    <div class="st-feature-card">
+
+                        <div class="st-feature-icon">🔒</div>
+
+                        <h3>Text Encryption</h3>
+
+                        <p>
+                            Convert ordinary messages into encrypted
+                            text using the Caesar Cipher algorithm.
+                        </p>
+
+                    </div>
+
+
+                    <div class="st-feature-card">
+
+                        <div class="st-feature-icon">🔓</div>
+
+                        <h3>Text Decryption</h3>
+
+                        <p>
+                            Restore encrypted messages to their
+                            original readable form using the correct key.
+                        </p>
+
+                    </div>
+
+
+                    <div class="st-feature-card">
+
+                        <div class="st-feature-icon">📊</div>
+
+                        <h3>Operation History</h3>
+
+                        <p>
+                            Keep track of your previous encryption
+                            and decryption operations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="st-how">
+
+            <div class="st-section-container">
+
+                <div class="st-section-heading">
+
+                    <small>SIMPLE PROCESS</small>
+
+                    <h2>How SecureText Works</h2>
+
+                    <p>
+                        Protecting your messages takes only three simple steps.
+                    </p>
+
+                </div>
+
+
+                <div class="st-steps">
+
+                    <div class="st-step">
+
+                        <div class="st-step-number">01</div>
+
+                        <h3>Enter Your Message</h3>
+
+                        <p>
+                            Write the text you want to encrypt
+                            or decrypt.
+                        </p>
+
+                    </div>
+
+
+                    <div class="st-step">
+
+                        <div class="st-step-number">02</div>
+
+                        <h3>Choose Your Key</h3>
+
+                        <p>
+                            Select an encryption key
+                            between 1 and 25.
+                        </p>
+
+                    </div>
+
+
+                    <div class="st-step">
+
+                        <div class="st-step-number">03</div>
+
+                        <h3>Get Your Result</h3>
+
+                        <p>
+                            Instantly generate your encrypted
+                            or decrypted message.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+
+        <section class="st-cta">
+
+            <h2>Ready to Secure Your Messages?</h2>
+
+            <p>
+                Explore the power of classical text encryption with SecureText.
+            </p>
+
+            <a href="/encrypt" class="st-primary-btn">
+                Explore Encryption →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="st-footer">
+
+        <h3>🔐 SecureText</h3>
+
+        <p>
+            A Cybersecurity Educational Project
+        </p>
+
+        <p>
+            © 2026 SecureText. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureText | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #111c30;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #263550;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .navbar a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .navbar a:hover {
+            color: #38bdf8;
+        }
+
+        .container {
+            width: 85%;
+            margin: 50px auto;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #94a3b8;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: #162238;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #263550;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 35px;
+            color: #38bdf8;
+        }
+
+        .section {
+            background: #162238;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #263550;
+        }
+
+        .section h2 {
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #263550;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        td {
+            color: #cbd5e1;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0369a1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🔐 SecureText
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/encrypt">Encrypt</a>
+            <a href="/decrypt">Decrypt</a>
+            <a href="/history">History</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        <div class="welcome">
+
+            <h1>
+                Welcome, {{ session.username }} 👋
+            </h1>
+
+            <p>
+                Your personal security dashboard.
+                Manage your encryption operations.
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Operations</h3>
+
+                <h2>{{ total_operations }}</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Encryption Operations</h3>
+
+                <h2>{{ encryption_count }}</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Decryption Operations</h3>
+
+                <h2>{{ decryption_count }}</h2>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Recent Operations</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Operation</th>
+                        <th>Original Text</th>
+                        <th>Key</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for operation in recent_operations %}
+
+                    <tr>
+
+                        <td>{{ operation.operation }}</td>
+
+                        <td>
+                            {{ operation.original_text[:25] }}
+                        </td>
+
+                        <td>{{ operation.key }}</td>
+
+                        <td>{{ operation.created_at }}</td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No operations yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="/encrypt" class="btn">
+                🔒 Encrypt Text
+            </a>
+
+            <a href="/decrypt" class="btn">
+                🔓 Decrypt Text
+            </a>
+
+            <a href="/history" class="btn">
+                📋 View History
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        SecureText © 2026 | Cyber Security Project
+    </footer>
+
+</body>
+</html>

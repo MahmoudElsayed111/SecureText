@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Decrypt | SecureText</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .st-decrypt {
+            min-height: 100vh;
+            background: #080d19;
+            color: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .st-decrypt * {
+            box-sizing: border-box;
+        }
+
+        .st-decrypt .decrypt-wrapper {
+            max-width: 1050px;
+            margin: auto;
+            padding: 75px 20px 60px;
+        }
+
+        .st-decrypt .decrypt-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .st-decrypt .decrypt-badge {
+            display: inline-block;
+            padding: 9px 17px;
+            border: 1px solid rgba(34, 211, 238, .3);
+            border-radius: 30px;
+            color: #22d3ee;
+            background: rgba(34, 211, 238, .08);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .st-decrypt .decrypt-heading h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            margin: 22px 0 15px;
+            color: #f8fafc;
+        }
+
+        .st-decrypt .decrypt-heading h1 span {
+            color: #22d3ee;
+        }
+
+        .st-decrypt .decrypt-heading p {
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .st-decrypt .decrypt-card {
+            max-width: 780px;
+            margin: auto;
+            padding: 35px;
+            border: 1px solid rgba(148, 163, 184, .16);
+            border-radius: 22px;
+            background: linear-gradient(145deg, #111c30, #0d1525);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+        }
+
+        .st-decrypt .section-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #e2e8f0;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .st-decrypt textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 18px;
+            resize: vertical;
+            border: 1px solid #293950;
+            border-radius: 13px;
+            outline: none;
+            background: #080f1e;
+            color: #e2e8f0;
+            font-size: 15px;
+            line-height: 1.7;
+            transition: .3s;
+        }
+
+        .st-decrypt textarea:focus,
+        .st-decrypt input:focus {
+            border-color: #22d3ee;
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, .1);
+        }
+
+        .st-decrypt textarea::placeholder {
+            color: #64748b;
+        }
+
+        .st-decrypt .key-section {
+            margin-top: 25px;
+        }
+
+        .st-decrypt .key-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .st-decrypt .key-container input {
+            width: 130px;
+            padding: 14px;
+            border: 1px solid #293950;
+            border-radius: 10px;
+            outline: none;
+            background: #080f1e;
+            color: #22d3ee;
+            font-size: 17px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .st-decrypt .key-container span {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .st-decrypt .decrypt-button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #0891b2, #22d3ee);
+            color: #06111d;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .st-decrypt .decrypt-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(34, 211, 238, .2);
+        }
+
+        .st-decrypt .result-box {
+            margin-top: 30px;
+            padding: 22px;
+            border: 1px solid rgba(34, 211, 238, .3);
+            border-radius: 15px;
+            background: rgba(34, 211, 238, .05);
+        }
+
+        .st-decrypt .result-box h3 {
+            margin: 0 0 18px;
+            color: #22d3ee;
+            font-size: 18px;
+        }
+
+        .st-decrypt .result-box textarea {
+            min-height: 120px;
+            border-color: rgba(34, 211, 238, .25);
+        }
+
+        .st-decrypt .copy-button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            border: 1px solid #22d3ee;
+            border-radius: 9px;
+            background: transparent;
+            color: #22d3ee;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .st-decrypt .copy-button:hover {
+            background: #22d3ee;
+            color: #080d19;
+        }
+
+        .st-decrypt .back-link {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            color: #22d3ee;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .st-decrypt .back-link:hover {
+            color: #fff;
+        }
+
+        .st-decrypt .decrypt-footer {
+            padding: 25px 15px;
+            text-align: center;
+            border-top: 1px solid rgba(148, 163, 184, .12);
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .st-decrypt .decrypt-wrapper {
+                padding: 45px 15px;
+            }
+
+            .st-decrypt .decrypt-card {
+                padding: 22px 17px;
+            }
+
+            .st-decrypt .key-container {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .st-decrypt .key-container input {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="st-decrypt">
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">🔐 SecureText</div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/encrypt">Encrypt</a></li>
+                <li><a href="/decrypt">Decrypt</a></li>
+                <li><a href="/history">History</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+
+            <a href="/login" class="login-btn">Login</a>
+
+        </nav>
+    </header>
+
+
+    <!-- DECRYPTION SECTION -->
+    <main>
+
+        <section class="decrypt-wrapper">
+
+            <div class="decrypt-heading">
+
+                <span class="decrypt-badge">
+                    🔓 DECRYPTION TOOL
+                </span>
+
+                <h1>
+                    Decrypt Your <span>Message</span>
+                </h1>
+
+                <p>
+                    Restore your encrypted messages to their original form
+                    using the Caesar Cipher algorithm.
+                </p>
+
+            </div>
+
+
+            <!-- DECRYPTION CARD -->
+            <div class="decrypt-card">
+
+                <form method="POST" action="/decrypt">
+
+                    <label for="text" class="section-label">
+                        📝 Enter Your Encrypted Message
+                    </label>
+
+                    <textarea
+                        id="text"
+                        name="text"
+                        placeholder="Type your encrypted message here..."
+                        required>{{ original_text }}</textarea>
+
+
+                    <div class="key-section">
+
+                        <label for="key" class="section-label">
+                            🔑 Decryption Key
+                        </label>
+
+                        <div class="key-container">
+
+                            <input
+                                type="number"
+                                id="key"
+                                name="key"
+                                min="1"
+                                max="25"
+                                value="{{ key }}"
+                                required>
+
+                            <span>
+                                Choose a number between 1 and 25
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="decrypt-button">
+                        🔓 Decrypt Message
+                    </button>
+
+                </form>
+
+
+                <!-- RESULT -->
+                {% if result is not none %}
+
+                <div class="result-box">
+
+                    <h3>🔓 Decryption Result</h3>
+
+                    <textarea
+                        id="resultText"
+                        readonly>{{ result }}</textarea>
+
+                    <button
+                        type="button"
+                        class="copy-button"
+                        onclick="copyResult()">
+
+                        📋 Copy Result
+
+                    </button>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <a href="/" class="back-link">
+                ← Back to Home
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="decrypt-footer">
+
+        <p>© 2026 SecureText. All Rights Reserved.</p>
+
+        <p>Educational Cybersecurity Project</p>
+
+    </footer>
+
+
+    <!-- COPY FUNCTION -->
+    <script>
+
+        async function copyResult() {
+
+            const result = document.getElementById("resultText");
+
+            try {
+
+                await navigator.clipboard.writeText(result.value);
+
+                alert("Decrypted message copied successfully!");
+
+            } catch (error) {
+
+                result.select();
+                document.execCommand("copy");
+
+                alert("Decrypted message copied successfully!");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

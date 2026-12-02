@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SecureText</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .login-section {
+            min-height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-badge {
+            display: inline-block;
+            padding: 9px 18px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 30px;
+            color: #38bdf8;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .login-header h1 {
+            color: #ffffff;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .login-header h1 span {
+            color: #38bdf8;
+        }
+
+        .login-header p {
+            color: #9caec5;
+            line-height: 1.7;
+        }
+
+        .login-card {
+            background: #101d30;
+            border: 1px solid #263c55;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-card label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 22px;
+            background: #080f1e;
+            border: 1px solid #29415c;
+            border-radius: 9px;
+            color: #ffffff;
+            outline: none;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .login-card input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+
+        .login-card input::placeholder {
+            color: #64748b;
+        }
+
+        .login-submit {
+            width: 100%;
+            padding: 14px;
+            background: #0284c7;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-submit:hover {
+            background: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        .register-text {
+            text-align: center;
+            color: #9caec5;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .register-text a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        .login-icon {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .login-header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">🔐 SecureText</div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/encrypt">Encrypt</a></li>
+                <li><a href="/decrypt">Decrypt</a></li>
+                <li><a href="/history">History</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <section class="login-section">
+
+            <div class="login-container">
+
+                <!-- Header -->
+                <div class="login-header">
+
+                    <span class="login-badge">
+                        🔐 SECURE ACCESS
+                    </span>
+
+                    <h1>Welcome <span>Back</span></h1>
+
+                    <p>
+                        Sign in to your SecureText account
+                        and access your encryption tools.
+                    </p>
+
+                </div>
+
+
+                <!-- Login Form -->
+                <div class="login-card">
+
+                    <div class="login-icon">🔑</div>
+
+                    <form method="POST" action="{{ url_for('login') }}">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+
+                        <button type="submit" class="login-submit">
+                            🔐 Sign In to SecureText
+                        </button>
+
+                    </form>
+
+
+                    <div class="register-text">
+
+                        Don't have an account?
+
+                        <a href="{{ url_for('register') }}">
+                            Create Account
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SecureText. All Rights Reserved.</p>
+        <p>Educational Cybersecurity Project</p>
+    </footer>
+
+</body>
+</html>
